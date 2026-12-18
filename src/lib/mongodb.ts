@@ -13,10 +13,13 @@ export function getMongoClient(): Promise<MongoClient> {
   return globalForMongo._mongoClientPromise;
 }
 
+// 연결 주소에 DB 이름이 없으면 드라이버가 "test" DB를 쓰므로, 이름을 직접 지정합니다.
+const DB_NAME = "linknamu";
+
 type ClickDoc = { _id: string; count: number };
 
 // 링크 하나당 문서 하나: { _id: 링크 id, count: 클릭 수 }
 export async function clicksCollection() {
   const client = await getMongoClient();
-  return client.db().collection<ClickDoc>("clicks"); // DB 이름은 연결 주소의 /linknamu
+  return client.db(DB_NAME).collection<ClickDoc>("clicks");
 }
