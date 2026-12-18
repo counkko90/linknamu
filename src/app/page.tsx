@@ -1,6 +1,6 @@
 import { profile } from "@/data/profile";
 import ProfileHeader from "@/components/ProfileHeader";
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Home() {
@@ -15,13 +15,7 @@ export default function Home() {
       <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
 
       {/* 하단: 링크 카드 목록 (세로 배치) */}
-      <ul className="mt-12 flex flex-col gap-4">
-        {profile.links.map((link) => (
-          <li key={link.id}>
-            <LinkCard link={link} />
-          </li>
-        ))}
-      </ul>
+      <LinkList links={profile.links} />
     </main>
   );
 }
